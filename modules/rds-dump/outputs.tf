@@ -3,6 +3,12 @@ output "db_secret_arn" {
   value       = aws_secretsmanager_secret.db.arn
 }
 
+output "db_user" {
+  description = "RDS dump user"
+  value       = local.db_username
+  sensitive   = true
+}
+
 output "db_password" {
   description = "Generated password for the RDS dump user"
   value       = random_password.db.result
